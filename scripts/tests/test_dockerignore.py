@@ -12,6 +12,16 @@ class DockerignoreTests(unittest.TestCase):
         self.assertIn("logs", dockerignore)
         self.assertIn("scripts/.runtime", dockerignore)
 
+    def test_builder_excludes_environment_and_local_databases(self):
+        root = Path(__file__).resolve().parents[2]
+        rules = (root / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        for pattern in ("**/.env", "**/.env.*", "**/*.db", "**/*.db-*",
+                        "**/*.sqlite", "**/*.sqlite-*", "**/*.sqlite3", "**/*.sqlite3-*"):
+            with self.subTest(pattern=pattern):
+                self.assertIn(pattern, rules)
+        for build in ("web/default/dist", "web/classic/dist"):
+            self.assertNotIn(build, rules)
+
 
 if __name__ == "__main__":
     unittest.main()

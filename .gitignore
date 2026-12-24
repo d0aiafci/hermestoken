@@ -4,13 +4,11 @@
 upload
 *.exe
 *.db
-*.db-journal
 /logs*
 web/default/dist
 web/classic/dist
 web/node_modules
 web/dist
-.env
 one-api
 hermestoken
 /__debug_bin*
@@ -44,6 +42,7 @@ tiktoken_cache
 !.env.*.example
 !.env.*.sample
 .envrc
+*.env
 .direnv/
 
 # Editor and OS files
@@ -65,7 +64,7 @@ opencode-dev
 # JavaScript / TypeScript
 .sst/
 .playwright-mcp/
-node_modules/
+node_modules
 .pnpm-store/
 .npm/
 .yarn/
@@ -142,3 +141,25 @@ service/openaicompat/chat_responses_live_local_test.go
 
 # transient fixtures written by web/tests/pricing-marketplace-display.spec.mjs
 web/classic/.tmp-fixtures/
+
+# 本机凭据及签名材料，公钥样例按确切路径放行。
+.credentials
+.private
+credentials.json
+service-account.json
+.local
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+
+# SQLite 主文件及随事务创建的附属文件。
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
